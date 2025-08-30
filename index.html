@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green & Red Flags Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #27ae60;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #27ae60;
+        }
+
+        .red-section .section-title {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+
+        .flag-row {
+            transition: all 0.3s ease;
+        }
+
+        .flag-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: filter 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        /* Animation classes */
+        .animate-hue {
+            animation: hueShift 2s ease infinite alternate;
+        }
+
+        .animate-glow {
+            animation: glowEffect 2s ease infinite alternate;
+        }
+
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px rgba(39, 174, 96, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(231, 76, 60, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(39, 174, 96, 0.5); }
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .play-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #2980b9;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .positive { background-color: #27ae60; }
+        .negative { background-color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Green at Red Flags</h1>
+
+        <!-- Green Flags Section -->
+        <div class="section green-section">
+            <h2 class="section-title">🟢 Green Flags (Mga Posibleng Magandang Senyas)</h2>
+            
+            <table id="greenFlagsTable">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Detalye</th>
+                        <th>Status</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="flag-row" data-flag="3-month-rule">
+                        <td><strong>3-Month Rule</strong></td>
+                        <td>Makamove on pagkatapos ng tatlong buwan ay positibo.</td>
+                        <td><span class="status-indicator positive"></span>Positibo</td>
+                        <td><img src="https://picsum.photos/seed/green1/80/80.jpg" alt="3-Month Rule" class="flag-image"></td>
+                    </tr>
+                    <tr class="flag-row" data-flag="4-ber-months">
+                        <td><strong>4 "Ber" Months</strong></td>
+                        <td>Makamove on pagkatapos ng apat na buwan ay positibo, lalo na kapag nagbago ang taon.</td>
+                        <td><span class="status-indicator positive"></span>Positibo</td>
+                        <td><img src="https://picsum.photos/seed/green2/80/80.jpg" alt="4 Ber Months" class="flag-image"></td>
+                    </tr>
+                    <tr class="flag-row" data-flag="1-year-resolution">
+                        <td><strong>1-Year New Year Resolution</strong></td>
+                        <td>Makamove on pagkatapos ng isang taon (365 araw) ay positibo, lalo na kapag nagbago ang taon.</td>
+                        <td><span class="status-indicator positive"></span>Positibo</td>
+                        <td><img src="https://picsum.photos/seed/green3/80/80.jpg" alt="1-Year Resolution" class="flag-image"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Red Flags Section -->
+        <div class="section red-section">
+            <h2 class="section-title">🔴 Red Flags (Mga Pulang Senyas - Babala)</h2>
+            
+            <table id="redFlagsTable">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Detalye</th>
+                        <th>Status</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="flag-row" data-flag="3-month-red">
+                        <td><strong>3-Month Rule (Red)</strong></td>
+                        <td>Hindi makamove on matapos ang tatlong buwan, lalo na kung mayroong ikatlong partido (third party).</td>
+                        <td><span class="status-indicator negative"></span>Negatibo</td>
+                        <td><img src="https://picsum.photos/seed/red1/80/80.jpg" alt="3-Month Red Flag" class="flag-image"></td>
+                    </tr>
+                    <tr class="flag-row" data-flag="4-ber-red">
+                        <td><strong>4 "Ber" Months (Red)</strong></td>
+                        <td>Hindi makamove on matapos ang apat na buwan ("ber" months), lalo na kung mayroong ikatlong partido. Huwag maging tanga; isipin ang oras.</td>
+                        <td><span class="status-indicator negative"></span>Negatibo</td>
+                        <td><img src="https://picsum.photos/seed/red2/80/80.jpg" alt="4 Ber Red Flag" class="flag-image"></td>
+                    </tr>
+                    <tr class="flag-row" data-flag="1-year-red">
+                        <td><strong>1-Year New Year (Red)</strong></td>
+                        <td>Hindi makamove on matapos ang isang taon (365 araw), lalo na kung nabuntis ka ng iyong ex o ginamit ka bilang rebound. Huwag ulitin ang mga paghihiwalay; kung gawin mo ulit, talagang katangahan.</td>
+                        <td><span class="status-indicator negative"></span>Negatibo</td>
+                        <td><img src="https://picsum.photos/seed/red3/80/80.jpg" alt="1-Year Red Flag" class="flag-image"></td>
+                    </tr>
+                    <tr class="flag-row" data-flag="7-10-year">
+                        <td><strong>7-10 Year Itch (Marriage)</strong></td>
+                        <td>Matapos 3,650 araw (10 taon), ito ay malaking pulang senyas. Kung hindi ka nakakamove on, maaari kang maunahan ng polygamy (maramihang asawa) o bigamy. Huwag hayaan silang gamitin ka; kailangan mong umalis at hanapin ang iba. Mahalaga ang pag-ibig sa sarili.</td>
+                        <td><span class="status-indicator negative"></span>Negatibo</td>
+                        <td><img src="https://picsum.photos/seed/red4/80/80.jpg" alt="7-10 Year Itch" class="flag-image"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="section notes-section">
+            <h2 class="section-title">ℹ️ Kaalaman (Additional Notes)</h2>
+            <ul>
+                <li>Minsan, ang mga "slots" o "loyal sa casino era" ay nauugnay sa polygamy (maramihang kasintahan).</li>
+                <li>Ang mga "third wheels" ay tumutukoy sa mga taong nakikialam sa relasyon.</li>
+                <li>Ang "concubinage" (pag-aari ng kasintahan) ay ibang bagay kaysa sa "adultery" (pangangailangan ng kasal). Kailangan mong ihanda ang iyong sarili.</li>
+            </ul>
+        </div>
+
+        <!-- Overall Message -->
+        <div class="section message-section">
+            <h2 class="section-title">💡 Pangkalahatang Balita (Overall Message)</h2>
+            <p>Ang pagiging handa na umalis at mag-move on pagkatapos ng ilang panahon ay mahalaga, lalo na kung mayroong mga problema tulad ng ikatlong partido o paggamit bilang rebound. Huwag hayaan ang mga ex na gamitin ka; kailangan mong umalis at hanapin ang mas magandang buhay para sa iyong sarili. Mahalaga ang pag-ibig sa sarili.</p>
+        </div>
+    </div>
+
+    <script>
+        // Audio context for voice synthesis
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Voice synthesis function
+        async function speakText(text) {
+            try {
+                // Create speech synthesis if available
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'tl-PH';
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1;
+                    speechSynthesis.speak(utterance);
+                    return;
+                }
+                
+                // Fallback using Web Audio API
+                const response = await fetch('https://api.voicerss.org/?key=YOUR_API_KEY&src=' + encodeURIComponent(text) + '&hl=tl-ph');
+                if (!response.ok) throw new Error('Voice RSS failed');
+                
+                const arrayBuffer = await response.arrayBuffer();
+                const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+                
+                const source = audioContext.createBufferSource();
+                source.buffer = audioBuffer;
+                source.connect(audioContext.destination);
+                source.start();
+            } catch (error) {
+                console.log('Using fallback text-to-speech:', error);
+                // Simple alert as final fallback
+                alert(`Voice: ${text}`);
+            }
+        }
+
+        // Flag descriptions
+        const flagDescriptions = {
+            '3-month-rule': 'Ang 3-Month Rule ay positibo dahil nagpapakita ito ng kakayahan na lumayo pagkatapos ng tatlong buwan.',
+            '4-ber-months': 'Ang 4 "Ber" Months rule ay positibo lalo na kapag nagbago ang taon, nagpapakita ng pag-unlad.',
+            '1-year-resolution': 'Ang 1-Year New Year Resolution ay positibo, lalo na kapag natupad ang mga layunin.',
+            '3-month-red': 'Ang 3-Month Rule na negatibo ay babala na hindi pa kayo handa na lumayo, lalo na may third party.',
+            '4-ber-red': 'Ang 4 "Ber" Months na negatibo ay babala na huwag maging tanga; isipin ang oras.',
+            '1-year-red': 'Ang 1-Year New Year na negatibo ay babala na huwag ulitin ang mga paghihiwalay; kung gawin mo ulit, talagang katangahan.',
+            '7-10-year': 'Ang 7-10 Year Itch ay malaking pulang senyas. Kung hindi ka nakakamove on, maaari kang maunahan ng polygamy.'
+        };
+
+        // Add click event listeners to all flag rows
+        document.querySelectorAll('.flag-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const flagType = this.dataset.flag;
+                const description = flagDescriptions[flagType];
+                const image = this.querySelector('.flag-image');
+                
+                // Reset previous animations
+                image.classList.remove('animate-hue', 'animate-glow');
+                
+                // Apply new animations
+                setTimeout(() => {
+                    image.classList.add('animate-hue');
+                    setTimeout(() => {
+                        image.classList.remove('animate-hue');
+                        image.classList.add('animate-glow');
+                        
+                        // Speak the description
+                        speakText(description);
+                    }, 2000);
+                }, 100);
+            });
+        });
+
+        // Initialize audio context on first user interaction
+        document.addEventListener('click', () => {
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
